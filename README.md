@@ -39,6 +39,11 @@ the caller pick both the signature and the signed value.
 Contrast **CVE-2018-9322**, which needs a file-write race and a real BMW
 script-signing key. This is neither: it is a clean cryptographic forgery.
 
+The forgery technique is not new. It is the RSA e=3, no-padding signature
+forgery class first documented in 2006 (CVE-2006-4339). What is specific here is
+the target: the NBT head unit's FDEE script routine, reachable in the default
+diagnostic session with no SecurityAccess. Known bug class, new place.
+
 ### Scope
 
 Confirmed on a real HU_NBT over ENET, default session, no SecurityAccess. This
